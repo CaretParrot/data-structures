@@ -1,5 +1,5 @@
-import { Bundle } from "../public/bundle";
-
+import { Bundle } from "../public/bundle.ts";
+import { BogoBox } from "../public/bogobox.ts";
 
 const fillBundleButton = document.getElementById("fill-bundle-button") as HTMLButtonElement;
 const drawFromBundleButton = document.getElementById("draw-bundle-button") as HTMLButtonElement;
@@ -36,3 +36,6 @@ drawFromBundleButton.onclick = () => {
     localStorage.setItem("bundle", JSON.stringify(bundle.items));
     localStorage.setItem("last-item", bundleOutput.innerHTML);
 }
+
+let bogobox = new BogoBox([0, 5, 3, 6, 100, 43, 6346, 1234]);
+console.log(bogobox.bogosearch(2));

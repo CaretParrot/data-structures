@@ -32,10 +32,24 @@ export class BogoBox<T> {
         this.#items = [];
     }
 
+    /**
+     * Attempts to delete the item specified.
+     * 
+     * WARNING: This operation may not finish, especially if the item does not exist in the box!
+     * 
+     * @param item The item to delete.
+     */
     bogodelete(item: T) {
         this.#items.splice(this.bogosearch(item), 1);
     }
 
+    /**
+     * Attempts to search for the item specified, returning the index on success.
+     * 
+     * WARNING: This operation may not finish, especially if the item does not exist in the box!
+     * 
+     * @param item The item to search for.
+     */
     bogosearch(item: T) {
         let i = 1;
 
@@ -52,6 +66,13 @@ export class BogoBox<T> {
         }
     }
 
+    /**
+     * Inserts the item into the box.
+     * 
+     * WARNING: This operation may not finish!
+     * 
+     * @param item The item to insert.
+     */
     bogoinsert(item: T, pos: number) {
         let i = 1;
         

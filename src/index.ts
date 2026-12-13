@@ -38,4 +38,4 @@ drawFromBundleButton.onclick = () => {
 }
 
 let bogobox = new BogoBox([0, 5, 3, 6, 100, 43, 6346, 1234]);
-console.log(bogobox.bogosearch(2));
+console.log(bogobox.bogosearch(5));

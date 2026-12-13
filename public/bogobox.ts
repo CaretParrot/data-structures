@@ -12,7 +12,7 @@ export class BogoBox<T> {
     /**
      * Generates a random number between min and max.
      * @param min The minimum number for the random range, inclusive.
-     * @param max The maximum number for the random range, exlusive.
+     * @param max The maximum number for the random range, exclusive.
      */
     #randomInteger(min: number, max: number) {
         return Math.floor(Math.random() * (max - min)) + min;

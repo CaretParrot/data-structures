@@ -39,7 +39,7 @@ export class BogoBox<T> {
      * 
      * @param item The item to delete.
      */
-    bogodelete(item: T) {
+    bogodelete(item: T): void {
         this.#items.splice(this.bogosearch(item), 1);
     }
 
@@ -49,8 +49,9 @@ export class BogoBox<T> {
      * WARNING: This operation may not finish, especially if the item does not exist in the box!
      * 
      * @param item The item to search for.
+     * @returns The index of the item found in the box.
      */
-    bogosearch(item: T) {
+    bogosearch(item: T): number {
         let i = 1;
 
         while (true) {
@@ -73,7 +74,7 @@ export class BogoBox<T> {
      * 
      * @param item The item to insert.
      */
-    bogoinsert(item: T, pos: number) {
+    bogoinsert(item: T, pos: number): void {
         let i = 1;
         
         while (true) {
@@ -83,6 +84,7 @@ export class BogoBox<T> {
 
             if (index === pos) {
                 this.#items.splice(index, 0, item);
+                return;
             }
 
             i++;
